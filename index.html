@@ -160,21 +160,22 @@
 
   /* COVER (envelope) */
   body.locked{overflow:hidden}
-  .cover{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#e9e4d8;perspective:1200px;transition:opacity .8s ease .9s,visibility 0s linear 1.7s}
-  .cover .env{position:relative;width:100%;max-width:420px;height:100%;background:var(--cream) var(--paper) center/cover;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.15)}
-  .cover .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(160deg,#7d1a17,#5a1512);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);transform-origin:top;transition:transform 1s cubic-bezier(.6,.05,.3,1);z-index:2}
+  .cover{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#e4e2dc;perspective:1200px;transition:opacity .8s ease .9s,visibility 0s linear 1.7s}
+  .cover .env{position:relative;width:100%;max-width:420px;height:100%;background:radial-gradient(ellipse at 50% 70%,#fbfaf7,#efede8);overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.15)}
+  .cover .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(165deg,#1f4a3d,#10302a 70%,#0d2721);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);transform-origin:top;transition:transform 1s cubic-bezier(.6,.05,.3,1);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
   .cover .wel{position:absolute;left:0;right:0;top:14%;text-align:center;color:#e8c478;z-index:3;transition:opacity .4s}
   .cover .wel small{display:block;font:600 13px/1.6 "Barlow Semi Condensed",sans-serif;letter-spacing:4px}
   .cover .wel .script{font-size:56px;line-height:1.1}
   .cover .wel .nm{font-size:30px;margin-top:6px}
-  .cover .seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;z-index:4;background:radial-gradient(circle at 35% 30%,#d9a441,#a8741f 55%,#7a5214);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.25),inset 0 3px 6px rgba(255,255,255,.35);color:#fff6e0;font-family:"Great Vibes",cursive;font-size:30px;animation:pulse 1.8s infinite;transition:transform .5s,opacity .5s}
-  .cover .seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(255,240,200,.55)}
-  .cover .hint{position:absolute;left:0;right:0;top:calc(58% + 62px);text-align:center;font:600 13px "Barlow Semi Condensed",sans-serif;letter-spacing:2px;color:#7d1a17;z-index:3;transition:opacity .4s}
-  .cover .to{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:1;padding:0 18px;transition:opacity .4s}
-  .cover .to small{display:block;font:700 14px Tinos,serif;letter-spacing:3px;color:#7d1a17}
-  .cover .to .guest{font-size:42px;line-height:1.25;color:#6b2420;margin-top:8px;word-break:break-word}
+  /* wax seal photo (images/seal-src.png, 540x296, seal centre at 135,132, radius ~115) shown at 0.652x */
+  .cover .seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:150px;height:150px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;z-index:4;animation:pulse 2s ease-in-out infinite;transition:transform .5s,opacity .5s;-webkit-tap-highlight-color:transparent}
+  .cover .seal img{position:absolute;left:-13px;top:-11px;width:352px;max-width:none;height:auto;pointer-events:none}
+  .cover .hint{position:absolute;left:0;right:0;top:calc(58% + 92px);text-align:center;font:600 13px "Barlow Semi Condensed",sans-serif;letter-spacing:2px;color:#1f4a3d;z-index:3;transition:opacity .4s}
+  .cover .to{position:absolute;left:0;right:0;bottom:9%;text-align:center;z-index:1;padding:0 18px;transition:opacity .4s}
+  .cover .to small{display:block;font:700 14px Tinos,serif;letter-spacing:3px;color:#1f4a3d}
+  .cover .to .guest{font-size:42px;line-height:1.25;color:#8a5a2b;margin-top:8px;word-break:break-word}
   .cover .to .date{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:3px;margin-top:10px;color:#555}
-  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}}
   .cover.open .flap{transform:rotateX(180deg)}
   .cover.open .seal{animation:none;transform:translate(-50%,-50%) scale(0);opacity:0}
   .cover.open .wel,.cover.open .hint,.cover.open .to{opacity:0}
@@ -187,7 +188,7 @@
   <div class="env">
     <div class="flap"></div>
     <div class="wel"><small>WELCOME TO OUR</small><div class="script">Wedding</div><div class="script nm">Tiến Mừng &amp; Mai Anh</div></div>
-    <button class="seal" id="openBtn" aria-label="Mở thiệp">M&amp;A</button>
+    <button class="seal" id="openBtn" aria-label="Mở thiệp"><img id="sealImg" src="images/seal-src.png" alt=""></button>
     <div class="hint">CHẠM ĐỂ MỞ THIỆP</div>
     <div class="to"><small>TRÂN TRỌNG KÍNH MỜI</small><div class="guest script" id="coverGuest">Quý Khách</div><div class="date">17 · 01 · 2027</div></div>
   </div>
@@ -468,6 +469,40 @@
     guestLine.textContent = guest; guestLine.hidden = false;
     document.title = guest + ' – ' + document.title;
   }
+
+  // Seal photo: make the paper and the old green flap transparent (soft shadows kept)
+  (function cutSeal(){
+    const src = new Image();
+    src.onload = () => {
+      const W = src.width, H = src.height, c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+      const im = x.getImageData(0, 0, W, H), d = im.data;
+      for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+        const dx = X - 135, dy = y - 132;
+        const i = (y * W + X) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (dx * dx + dy * dy < 112 * 112) {                     // the seal itself (keep the white tap-hand, bottom-right)
+          const neutral = Math.abs(r - g) < 8 && Math.abs(g - b) < 8;
+          if ((neutral && r > 200 && !(dx > 15 && dy > 0)) || (g - r > 15 && b - r > 10)) d[i + 3] = 0;
+          continue;
+        }
+        // fade out towards the photo's edges so no hard border shows
+        const edge = Math.min(1, X / 40, (W - X) / 40, (H - y) / 40, X > 225 ? y / 30 : 1);
+        if (Math.abs(r - g) < 6 && Math.abs(g - b) < 6) {        // paper / shadow -> black with alpha
+          d[i] = d[i + 1] = d[i + 2] = 0;
+          d[i + 3] = Math.max(0, Math.min(255, (234 - r) * 255 / 234)) * edge;
+        } else if ((X < 235 && y < 83 - X * 80 / 265) ||          // above the old flap edge
+                   (g - r > 15 && b - r > 10 && r + g + b < 200)) { // dark green flap
+          d[i + 3] = 0;
+        } else {
+          d[i + 3] *= edge;                                       // leaf, stem
+        }
+      }
+      x.putImageData(im, 0, 0);
+      sealImg.src = c.toDataURL();
+    };
+    src.src = 'images/seal-src.png';
+  })();
 
   // Cover: open on tap, then start music (the tap lets the browser play audio)
   openBtn.onclick = e => {
