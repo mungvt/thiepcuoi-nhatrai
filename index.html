@@ -115,7 +115,7 @@
 
   /* ALBUM */
   .album h2{font-size:42px;font-weight:400}
-  .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .gal{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px;margin-top:16px}
   .gal img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;cursor:zoom-in;transition:transform .3s}
   .gal img:hover{transform:scale(1.03)}
   .gal img.wide{grid-column:span 2;aspect-ratio:3/2}
@@ -206,7 +206,7 @@
   <section>
     <p class="quote dance rv">“Hôn nhân là chuyện cả đời,<br>Yêu người vừa ý, Cưới người mình thương”</p>
     <div class="fam">
-      <div class="ph rv l"><img src="images/chure.jpg" alt="Chú rể"></div>
+      <div class="ph rv l"><img src="images/chure.jpg" alt="Chú rể" style="object-position:100% 50%"></div>
       <div class="info rv r">
         <h3>NHÀ TRAI</h3>
         <div class="par">Ông: Vũ Xuân Sang<br>Bà: Tô Thị Thắm</div>
@@ -355,7 +355,7 @@
   // ===== Config =====
   const WEDDING = new Date('2027-01-17T13:00:00+07:00');
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcy2nCdb5rIgG1liCIcNg9f0wPF3O4G_WumiJ7v-2SQSjDXLnZgiMyxzxmeEL1q3n_/exec';
-  const PHOTOS = ['a01','a02','a03','a04','a05','a06','a07','a09','a10','a08'].map(n => 'images/' + n + '.jpg');
+  const PHOTOS = Array.from({length: 15}, (_, i) => 'g' + String(i + 1).padStart(2, '0')).map(n => 'images/' + n + '.jpg');
 
   // Countdown
   const pad = n => String(n).padStart(2, '0');
