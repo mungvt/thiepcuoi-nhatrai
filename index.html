@@ -157,9 +157,41 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .heart{position:fixed;top:-30px;z-index:30;pointer-events:none;color:#f38fb0;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(260deg);opacity:.2}}
+
+  /* COVER (envelope) */
+  body.locked{overflow:hidden}
+  .cover{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#e9e4d8;perspective:1200px;transition:opacity .8s ease .9s,visibility 0s linear 1.7s}
+  .cover .env{position:relative;width:100%;max-width:420px;height:100%;background:var(--cream) var(--paper) center/cover;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.15)}
+  .cover .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(160deg,#7d1a17,#5a1512);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);transform-origin:top;transition:transform 1s cubic-bezier(.6,.05,.3,1);z-index:2}
+  .cover .wel{position:absolute;left:0;right:0;top:14%;text-align:center;color:#e8c478;z-index:3;transition:opacity .4s}
+  .cover .wel small{display:block;font:600 13px/1.6 "Barlow Semi Condensed",sans-serif;letter-spacing:4px}
+  .cover .wel .script{font-size:56px;line-height:1.1}
+  .cover .wel .nm{font-size:30px;margin-top:6px}
+  .cover .seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;z-index:4;background:radial-gradient(circle at 35% 30%,#d9a441,#a8741f 55%,#7a5214);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.25),inset 0 3px 6px rgba(255,255,255,.35);color:#fff6e0;font-family:"Great Vibes",cursive;font-size:30px;animation:pulse 1.8s infinite;transition:transform .5s,opacity .5s}
+  .cover .seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(255,240,200,.55)}
+  .cover .hint{position:absolute;left:0;right:0;top:calc(58% + 62px);text-align:center;font:600 13px "Barlow Semi Condensed",sans-serif;letter-spacing:2px;color:#7d1a17;z-index:3;transition:opacity .4s}
+  .cover .to{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:1;padding:0 18px;transition:opacity .4s}
+  .cover .to small{display:block;font:700 14px Tinos,serif;letter-spacing:3px;color:#7d1a17}
+  .cover .to .guest{font-size:42px;line-height:1.25;color:#6b2420;margin-top:8px;word-break:break-word}
+  .cover .to .date{font:600 15px "Barlow Semi Condensed",sans-serif;letter-spacing:3px;margin-top:10px;color:#555}
+  @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+  .cover.open .flap{transform:rotateX(180deg)}
+  .cover.open .seal{animation:none;transform:translate(-50%,-50%) scale(0);opacity:0}
+  .cover.open .wel,.cover.open .hint,.cover.open .to{opacity:0}
+  .cover.open{opacity:0;visibility:hidden}
+  .guest-line{font-size:34px;color:var(--red2);margin-top:4px;line-height:1.2}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="cover" id="cover">
+  <div class="env">
+    <div class="flap"></div>
+    <div class="wel"><small>WELCOME TO OUR</small><div class="script">Wedding</div><div class="script nm">Tiến Mừng &amp; Mai Anh</div></div>
+    <button class="seal" id="openBtn" aria-label="Mở thiệp">M&amp;A</button>
+    <div class="hint">CHẠM ĐỂ MỞ THIỆP</div>
+    <div class="to"><small>TRÂN TRỌNG KÍNH MỜI</small><div class="guest script" id="coverGuest">Quý Khách</div><div class="date">17 · 01 · 2027</div></div>
+  </div>
+</div>
 <div class="page">
 
   <!-- HERO -->
@@ -210,6 +242,7 @@
       <div class="p p3"><img src="images/trio3.jpg" alt=""></div>
     </div>
     <div class="invite-title script rv">Trân Trọng Kính Mời</div>
+    <div class="guest-line script rv" id="guestLine" hidden></div>
     <div class="invite-sub rv">THAM DỰ LỄ THÀNH HÔN<br><span class="couple">TIẾN MỪNG &amp; MAI ANH</span></div>
 
     <div class="event rv">
@@ -427,7 +460,24 @@
   const bgm = document.getElementById('bgm'), mBtn = document.getElementById('music');
   function setPlay(p){ p ? bgm.play().then(()=>mBtn.classList.add('playing')).catch(()=>{}) : (bgm.pause(), mBtn.classList.remove('playing')); }
   mBtn.onclick = e => { e.stopPropagation(); setPlay(bgm.paused); };
-  document.addEventListener('click', function first(){ if (bgm.paused) setPlay(true); document.removeEventListener('click', first); }, {once:true});
+
+  // Guest name: ?name=Bạn%20Mai%20Anh (or /repo/Bạn Mai Anh, redirected by 404.html)
+  const guest = (new URLSearchParams(location.search).get('name') || '').trim().slice(0, 60);
+  if (guest) {
+    coverGuest.textContent = guest;
+    guestLine.textContent = guest; guestLine.hidden = false;
+    document.title = guest + ' – ' + document.title;
+  }
+
+  // Cover: open on tap, then start music (the tap lets the browser play audio)
+  openBtn.onclick = e => {
+    e.stopPropagation();
+    cover.classList.add('open');
+    document.body.classList.remove('locked');
+    window.scrollTo(0, 0);
+    setPlay(true);
+    setTimeout(() => cover.remove(), 1800);
+  };
 
   // Falling hearts
   setInterval(() => {

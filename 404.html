@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp cưới</title>
+<script>
+  // GitHub Pages serves this for unknown paths: /<repo>/Bạn Mai Anh -> /<repo>/?name=Bạn Mai Anh
+  (function () {
+    var parts = location.pathname.split('/').filter(Boolean);
+    var base = '/' + (parts.shift() || '') + '/';
+    var name = '';
+    try { name = decodeURIComponent(parts.join(' ')).replace(/[-_+]/g, ' ').trim(); } catch (e) {}
+    location.replace(base + (name ? '?name=' + encodeURIComponent(name) : ''));
+  })();
+</script>
+</head>
+<body style="background:#f3eee3"></body>
+</html>
