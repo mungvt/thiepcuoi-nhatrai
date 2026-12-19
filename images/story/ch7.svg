@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Chương 7: 17.01.2027, nắm tay viết tiếp hành trình -->
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e0c4"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2b54a"/><stop offset=".65" stop-color="#a8761e"/><stop offset="1" stop-color="#f3d77a"/></linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6f2"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <!-- leafy sprigs -->
+  <g fill="#6f9a72" opacity=".8">
+    <path d="M24 270c40-30 70-70 84-120" stroke="#5b7f5e" stroke-width="2.5" fill="none"/>
+    <ellipse cx="48" cy="246" rx="16" ry="6" transform="rotate(-50 48 246)"/><ellipse cx="66" cy="222" rx="16" ry="6" transform="rotate(-60 66 222)"/>
+    <ellipse cx="84" cy="196" rx="16" ry="6" transform="rotate(-65 84 196)"/><ellipse cx="96" cy="172" rx="14" ry="5" transform="rotate(-72 96 172)"/>
+    <ellipse cx="62" cy="252" rx="14" ry="5" transform="rotate(-10 62 252)"/><ellipse cx="82" cy="228" rx="14" ry="5" transform="rotate(-20 82 228)"/><ellipse cx="98" cy="204" rx="13" ry="5" transform="rotate(-30 98 204)"/>
+    <path d="M376 270c-40-30-70-70-84-120" stroke="#5b7f5e" stroke-width="2.5" fill="none"/>
+    <ellipse cx="352" cy="246" rx="16" ry="6" transform="rotate(50 352 246)"/><ellipse cx="334" cy="222" rx="16" ry="6" transform="rotate(60 334 222)"/>
+    <ellipse cx="316" cy="196" rx="16" ry="6" transform="rotate(65 316 196)"/><ellipse cx="304" cy="172" rx="14" ry="5" transform="rotate(72 304 172)"/>
+    <ellipse cx="338" cy="252" rx="14" ry="5" transform="rotate(10 338 252)"/><ellipse cx="318" cy="228" rx="14" ry="5" transform="rotate(20 318 228)"/><ellipse cx="302" cy="204" rx="13" ry="5" transform="rotate(30 302 204)"/>
+  </g>
+  <!-- interlocked rings -->
+  <g fill="none" stroke-width="11">
+    <circle cx="172" cy="128" r="46" stroke="url(#gold)"/>
+    <circle cx="228" cy="128" r="46" stroke="url(#gold)"/>
+    <path d="M200 90a46 46 0 0 1 0 76" stroke="url(#gold)"/>
+  </g>
+  <g fill="none" stroke="#fff8dc" stroke-width="2" opacity=".7"><path d="M140 104a40 40 0 0 1 30-20"/><path d="M206 98a40 40 0 0 1 30-14"/></g>
+  <!-- diamond -->
+  <g transform="translate(228 74)">
+    <path d="M-12 0h24l8 8-20 20-20-20z" fill="url(#gem)" stroke="#9bb8c9" stroke-width="1.5"/>
+    <path d="M-12 0l4 8h16l4-8M-20 8h40M-8 8l8 20 8-20" stroke="#9bb8c9" stroke-width="1" fill="none"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#e2b54a">
+    <path d="M130 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M282 150l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z"/><path d="M262 46l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  </g>
+  <g fill="#d8434a">
+    <path d="M200 196c-4-8-16-4-10 6l10 10 10-10c6-10-6-14-10-6z"/>
+  </g>
+  <text x="200" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="4" fill="#7d1a17">17 · 01 · 2027</text>
+  <text x="200" y="276" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#8a6a4a">Tiến Mừng &amp; Mai Anh</text>
+</svg>

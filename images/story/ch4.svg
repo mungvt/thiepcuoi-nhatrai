@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <!-- Chương 4: rong ruổi phố phường Hà Nội -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3c4"/><stop offset="1" stop-color="#fdf1e2"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <!-- shophouses -->
+  <g>
+    <rect x="0" y="70" width="86" height="160" fill="#f2cf73"/>
+    <path d="M-6 74l49-28 49 28z" fill="#a4553c"/>
+    <rect x="86" y="96" width="78" height="134" fill="#e9b39c"/>
+    <path d="M80 100l45-26 45 26z" fill="#8f4a36"/>
+    <rect x="164" y="60" width="84" height="170" fill="#f5e2c1"/>
+    <path d="M158 64l48-28 48 28z" fill="#a4553c"/>
+    <rect x="248" y="88" width="78" height="142" fill="#cfe0cf"/>
+    <path d="M242 92l45-26 45 26z" fill="#8f4a36"/>
+    <rect x="326" y="74" width="80" height="156" fill="#f2cf73"/>
+    <path d="M320 78l46-26 46 26z" fill="#a4553c"/>
+  </g>
+  <!-- green shutters -->
+  <g fill="#4e7d5c">
+    <rect x="18" y="92" width="20" height="30" rx="2"/><rect x="48" y="92" width="20" height="30" rx="2"/>
+    <rect x="104" y="116" width="18" height="28" rx="2"/><rect x="128" y="116" width="18" height="28" rx="2"/>
+    <rect x="182" y="82" width="20" height="30" rx="2"/><rect x="210" y="82" width="20" height="30" rx="2"/>
+    <rect x="266" y="110" width="18" height="28" rx="2"/><rect x="290" y="110" width="18" height="28" rx="2"/>
+    <rect x="344" y="96" width="20" height="30" rx="2"/><rect x="372" y="96" width="20" height="30" rx="2"/>
+  </g>
+  <!-- balconies with plants -->
+  <g stroke="#5b4636" stroke-width="2" fill="none">
+    <path d="M10 140h66M10 150h66M14 140v10M30 140v10M46 140v10M62 140v10"/>
+    <path d="M174 128h64M174 138h64M180 128v10M196 128v10M212 128v10M228 128v10"/>
+    <path d="M336 144h62M336 154h62M342 144v10M358 144v10M374 144v10M390 144v10"/>
+  </g>
+  <g fill="#5f9a6a"><circle cx="22" cy="136" r="7"/><circle cx="66" cy="135" r="8"/><circle cx="186" cy="123" r="8"/><circle cx="346" cy="139" r="7"/><circle cx="390" cy="138" r="8"/></g>
+  <g fill="#e46a6f"><circle cx="20" cy="132" r="2.5"/><circle cx="68" cy="130" r="2.5"/><circle cx="188" cy="118" r="2.5"/><circle cx="392" cy="133" r="2.5"/></g>
+  <!-- shop fronts -->
+  <g>
+    <rect x="12" y="170" width="62" height="60" fill="#7d1a17" opacity=".85"/>
+    <rect x="96" y="176" width="58" height="54" fill="#3f6b4f" opacity=".85"/>
+    <rect x="176" y="168" width="60" height="62" fill="#c88a3a" opacity=".85"/>
+    <rect x="258" y="174" width="58" height="56" fill="#7d1a17" opacity=".8"/>
+    <rect x="338" y="170" width="58" height="60" fill="#3f6b4f" opacity=".85"/>
+    <path d="M8 162h70l-6 12H14zM92 168h66l-6 12H98zM172 160h68l-6 12h-56zM254 166h66l-6 12h-54zM334 162h66l-6 12h-54z" fill="#fff6e6"/>
+    <path d="M14 162h8l-2 12h-6zM30 162h8l-1 12h-7zM46 162h8l-1 12h-7zM62 162h8l-2 12h-5z" fill="#d8434a"/>
+    <path d="M176 160h8l-2 12h-6zM192 160h8l-1 12h-7zM208 160h8l-1 12h-7zM224 160h8l-2 12h-5z" fill="#3f6b4f"/>
+  </g>
+  <!-- string lights -->
+  <path d="M0 40q100 36 200 6t200 8" stroke="#5b4636" stroke-width="1.4" fill="none"/>
+  <g fill="#ffd37a">
+    <circle cx="30" cy="51" r="4"/><circle cx="70" cy="60" r="4"/><circle cx="110" cy="63" r="4"/><circle cx="150" cy="58" r="4"/><circle cx="190" cy="49" r="4"/><circle cx="230" cy="40" r="4"/><circle cx="270" cy="37" r="4"/><circle cx="310" cy="40" r="4"/><circle cx="350" cy="47" r="4"/><circle cx="390" cy="53" r="4"/>
+  </g>
+  <!-- street -->
+  <rect y="230" width="400" height="70" fill="#d9c7ad"/>
+  <path d="M0 230h400v6H0z" fill="#bfa98b"/>
+  <g stroke="#f6ecdc" stroke-width="4" stroke-linecap="round"><path d="M20 268h40M100 268h40M180 268h40M260 268h40M340 268h40"/></g>
+  <!-- couple on a scooter -->
+  <g transform="translate(150 188)">
+    <ellipse cx="50" cy="88" rx="70" ry="6" fill="#000" opacity=".12"/>
+    <circle cx="8" cy="72" r="15" fill="#2b2b2b"/><circle cx="8" cy="72" r="6" fill="#bbb"/>
+    <circle cx="96" cy="72" r="15" fill="#2b2b2b"/><circle cx="96" cy="72" r="6" fill="#bbb"/>
+    <path d="M-6 60c4-14 18-18 32-16h46c10 0 18 4 22 12l14 6c-2 6-6 10-12 10H-4c-6 0-6-6-2-12z" fill="#d8434a"/>
+    <path d="M88 40l14 22" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+    <path d="M96 36h16" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="112" cy="44" r="5" fill="#ffe39a"/>
+    <!-- boy driving -->
+    <path d="M52 46c-2-20 4-34 20-34 10 0 16 8 16 20l-8 18z" fill="#4f6f8f"/>
+    <path d="M78 30l20 8" stroke="#4f6f8f" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="74" cy="0" r="12" fill="#f3cdae"/>
+    <path d="M60-2a14 14 0 0 1 28 0z" fill="#3f6b4f"/>
+    <!-- girl behind, hugging -->
+    <path d="M22 48c-2-20 4-32 18-32s20 12 18 32z" fill="#f2a7a3"/>
+    <path d="M48 30l18 2" stroke="#f2a7a3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M28 20c-6 10-6 22-2 30" stroke="#3a2a22" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="40" cy="4" r="11" fill="#f6d1b4"/>
+    <path d="M27 2a13 13 0 0 1 26 0z" fill="#f4e3b5"/>
+    <path d="M60-28c-3-6-12-3-7 4l7 7 7-7c5-7-4-10-7-4z" fill="#d8434a"/>
+  </g>
+  <!-- coffee cups on a stool -->
+  <g transform="translate(40 236)">
+    <rect x="0" y="10" width="40" height="6" rx="2" fill="#3f6b4f"/><path d="M4 16l-4 22M36 16l4 22" stroke="#3f6b4f" stroke-width="3"/>
+    <path d="M6 0h12l-2 10H8zM22 0h12l-2 10h-8z" fill="#fff"/><path d="M6 2h12M22 2h12" stroke="#8a5a2b" stroke-width="3"/>
+  </g>
+</svg>
