@@ -40,7 +40,7 @@
   .arch img{width:100%;height:100%;object-fit:cover}
   .fl{position:absolute;width:123px;height:123px;background:var(--flower) center/contain no-repeat;z-index:3}
   .fl.tl{left:-30px;top:20px} .fl.br{right:-38px;bottom:-60px;transform:rotate(180deg)}
-  .savedate{position:absolute;right:-52px;top:-68px;width:200px;height:200px;z-index:3;font-family:"Great Vibes",cursive;font-size:40px}
+  .savedate{overflow:visible;position:absolute;right:-52px;top:-68px;width:200px;height:200px;z-index:3;font-family:"Great Vibes",cursive;font-size:40px}
   .savedate text{fill:#222}
   .hero h1{font-weight:400;font-size:24px;margin-top:66px;letter-spacing:1px}
   .hero .names{font-size:clamp(30px,10vw,42px);margin-top:6px;white-space:nowrap}
@@ -152,13 +152,10 @@
   .ch h3{font-family:"Dancing Script",cursive;font-size:24px;font-weight:700;color:var(--red);line-height:1.15;margin:2px 0 6px}
   .ch p{font-size:15px;line-height:1.55}
   .ch .art{width:100%;aspect-ratio:4/3;border-radius:12px;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.14);background:#fff;transform:rotate(-2deg)}
+  .ch .art.tall{aspect-ratio:5/6}
   .ch:nth-child(odd of .ch) .art{transform:rotate(2deg)}
-  .pol{background:#fff;padding:5px 5px 0;box-shadow:0 6px 14px rgba(0,0,0,.18);margin:0}
+  .pol{background:#fff;padding:6px;box-shadow:0 6px 14px rgba(0,0,0,.18);margin:0}
   .pol img{width:100%;aspect-ratio:3/4;object-fit:cover;cursor:zoom-in}
-  .pol figcaption{font-family:"Dancing Script",cursive;font-size:16px;text-align:center;padding:2px 0 4px;color:#555}
-  .duo{position:relative;padding-bottom:22px}
-  .duo .pol{width:78%;transform:rotate(-5deg)}
-  .duo .pol+.pol{position:absolute;right:0;top:26px;width:70%;transform:rotate(6deg)}
   .deck{position:relative}
   .deck::before,.deck::after{content:"";position:absolute;inset:0;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.14)}
   .deck::before{transform:rotate(-7deg)} .deck::after{transform:rotate(5deg)}
@@ -248,7 +245,7 @@
       <div class="info rv r">
         <h3>NHÀ TRAI</h3>
         <div class="par">Ông: Vũ Xuân Sang<br>Bà: Tô Thị Thắm</div>
-        <div class="addr">Địa chỉ: Thôn Tam Tứ, Xã Liêm Cần, Tỉnh Ninh Bình.</div>
+        <div class="addr">Địa chỉ: Thôn Tam Tứ, Xã Liêm Hà, Tỉnh Ninh Bình.</div>
         <div class="role">Chú Rể</div>
         <div class="who script">Tiến Mừng</div>
       </div>
@@ -259,7 +256,7 @@
       <div class="info rv l">
         <h3>NHÀ GÁI</h3>
         <div class="par">Ông: Nguyễn Hải Châu<br>Bà: Phan Thị Duyên</div>
-        <div class="addr">Địa chỉ: Thôn Quỳnh Chân, TP Phủ Lý, Tỉnh Ninh Bình.</div>
+        <div class="addr">Địa chỉ: TDP Quỳnh Chân (Tổ 11), Phường Hà Nam, Tỉnh Ninh Bình.</div>
         <div class="role">Cô Dâu</div>
         <div class="who script">Mai Anh</div>
       </div>
@@ -283,17 +280,17 @@
       <div class="when"><div class="hr">12 Giờ 00</div><div class="d"><small>Thứ Bảy</small><b>16</b><small>Tháng 01 · Năm 2027</small></div></div>
       <div class="lunar">( Nhằm Ngày 09 tháng 12 năm Bính Ngọ.)</div>
       <div class="place">Tại Tư Gia Của Nhà Trai</div>
-      <div class="addr2">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Cần, Tỉnh Ninh Bình.</div>
+      <div class="addr2">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Hà, Tỉnh Ninh Bình.</div>
       <div class="divider"></div>
     </div>
 
     <div class="event rv">
       <div class="t dance">Lễ Thành Hôn</div>
       <div class="lead">Vào Lúc</div>
-      <div class="when"><div class="hr">13 Giờ 00</div><div class="d"><small>Chủ Nhật</small><b>17</b><small>Tháng 01 · Năm 2027</small></div></div>
+      <div class="when"><div class="hr">14 Giờ 30</div><div class="d"><small>Chủ Nhật</small><b>17</b><small>Tháng 01 · Năm 2027</small></div></div>
       <div class="lunar">( Nhằm Ngày 10 tháng 12 năm Bính Ngọ.)</div>
       <div class="place">Tại Tư Gia Nhà Trai</div>
-      <div class="addr2">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Cần, Tỉnh Ninh Bình.</div>
+      <div class="addr2">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Hà, Tỉnh Ninh Bình.</div>
     </div>
   </section>
 
@@ -301,7 +298,7 @@
   <section class="loc">
     <h2 class="script rv">Địa điểm tổ chức</h2>
     <p class="barlow rv" style="margin-top:6px">Tại Tư Gia Nhà Trai</p>
-    <p class="barlow rv">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Cần, Tỉnh Ninh Bình.</p>
+    <p class="barlow rv">Địa chỉ: Thôn Tam Tứ,<br>Xã Liêm Hà, Tỉnh Ninh Bình.</p>
     <a class="btn rv" style="margin-top:16px" href="https://maps.app.goo.gl/4U7ASYe2s5ZFsCPd7" target="_blank" rel="noopener">Xem Chỉ Đường</a>
     <div class="map rv"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=20.502,105.9525278&amp;z=17&amp;output=embed"></iframe></div>
   </section>
@@ -340,11 +337,11 @@
     <div class="lstl">
       <svg class="path" aria-hidden="true"></svg>
       <div class="ch rv">
-        <div class="media"><span class="dot">1</span><img class="art" src="images/story/ch1.svg" alt="Lớp học tiếng Anh và chiếc bánh gạo" loading="lazy"></div>
+        <div class="media"><span class="dot">1</span><img class="art tall" src="images/story/banhgao.jpg" alt="Chiếc bánh gạo" loading="lazy"></div>
         <div class="txt">
           <div class="k">Lần đầu gặp gỡ</div>
           <h3>Chiếc bánh gạo</h3>
-          <p>Câu chuyện tình yêu bắt đầu từ một "chiếc bánh". Lần đầu tiên 2 ánh mắt chạm nhau là trong một lớp học Tiếng Anh, khi em đòi chiếc bánh gạo trong tay anh. Kể từ lúc tay anh đưa bánh, mắt anh nhìn em, anh mới biết tình yêu sét đánh là có thật.</p>
+          <p>Câu chuyện tình yêu bắt đầu từ một "chiếc bánh gạo". Chỉ vì ham ăn mà chúng tôi va phải nhau hẹ hẹ hẹ 😝.</p>
         </div>
       </div>
       <div class="ch rv">
@@ -352,61 +349,48 @@
         <div class="txt">
           <div class="k">Buổi hẹn đầu tiên</div>
           <h3>Ba vòng Hồ Gươm</h3>
-          <p>Buổi hẹn đầu tiên sau những ngày nhắn tin, nói chuyện, 2 đứa cùng nhau đi dạo 3 vòng Hồ Gươm nói đủ thứ chuyện trên đời. Anh nhớ hôm đó là một buổi chiều thật đẹp. Thật không ngờ anh lại là người mệt trước, anh ngồi xuống ở ven đường, ngước mắt lên là những giọt mồ hôi đang lấm tấm long lanh trên sống mũi em dưới ánh sáng đèn đường Hà Nội. Lúc đó anh thầm muốn đưa tay lên gạt đi những giọt long lanh ấy, và lúc đó anh biết mình đã yêu em thật rồi.</p>
+          <p>Hai đứa cùng nhau đi dạo 3 vòng Hồ Gươm nói đủ thứ chuyện trên đời. Hôm đó là một buổi chiều rất đẹp.</p>
         </div>
       </div>
       <div class="ch rv">
-        <div class="media"><span class="dot">3</span><img class="art" src="images/story/ch3.svg" alt="Tờ lịch ngày 10/07/2019" loading="lazy"></div>
+        <div class="media"><span class="dot">3</span><img class="art tall" src="images/story/ch3.svg" alt="Tờ lịch ngày 10/07/2019" loading="lazy"></div>
         <div class="txt">
           <div class="k">10 · 07 · 2019</div>
-          <h3>Ngày em nhận lời</h3>
-          <p>Sau nhiều mưu hèn kế bẩn, ngày 10/07/2019, em chính thức nhận lời yêu anh.</p>
+          <h3>Chính thức có danh phận</h3>
+          <p>Sau nhiều "mưu hèn kế bẩn", ngày 10/07/2019, chúng tôi chính thức có danh phận.</p>
         </div>
       </div>
       <div class="ch rv">
         <div class="media"><span class="dot">4</span><img class="art" src="images/story/ch4.svg" alt="Rong ruổi phố phường Hà Nội" loading="lazy"></div>
         <div class="txt">
-          <div class="k">Những ngày đầu yêu nhau</div>
-          <h3>Hà Nội &amp; chúng mình</h3>
-          <p>Những ngày đầu yêu nhau thật nhiều màu sắc, cùng nhau rong ruổi đi chơi khắp các con phố, quán xá Hà Nội, có những lúc vui, có những lúc buồn, giận dỗi, làm tổn thương nhau, rồi lại chữa lành cho nhau. Có những lúc nghĩ mối tình này chắc chỉ được "hơn tháng" vậy mà 2 đứa đã cùng nhau học cách yêu thương cho đến tận bây giờ.</p>
+          <div class="k">Chuyện "hơn tháng"</div>
+          <h3>Học cách yêu thương</h3>
+          <p>Những ngày đầu yêu nhau có những lúc nghĩ mối tình này chắc chỉ được "hơn tháng" vậy mà 2 đứa đã cùng nhau học cách yêu thương cho đến tận bây giờ.</p>
         </div>
       </div>
       <div class="ch rv">
-        <div class="media duo"><span class="dot">5</span>
-          <figure class="pol"><img src="images/story/sapa.jpg" alt="Sapa" loading="lazy"><figcaption>Sapa</figcaption></figure>
-          <figure class="pol"><img src="images/story/sapa2.jpg" alt="Sapa" loading="lazy"><figcaption>Sapa</figcaption></figure>
-        </div>
-        <div class="txt">
-          <div class="k">Tam Chúc · Ba Vì · Sapa</div>
-          <h3>Những chuyến đi đầu tiên</h3>
-          <p>Những năm tháng bên nhau, cùng nhau khám phá những vùng đất mới với những chuyến đi Tam Chúc, Ba Vì, Sapa.</p>
-        </div>
-      </div>
-      <div class="ch rv">
-        <div class="media"><span class="dot">6</span>
+        <div class="media"><span class="dot">5</span>
           <div class="deck">
-            <figure class="pol on"><img src="images/story/danang.jpg" alt="Đà Nẵng" loading="lazy"><figcaption>Đà Nẵng</figcaption></figure>
-            <figure class="pol"><img src="images/story/hoian.jpg" alt="Hội An" loading="lazy"><figcaption>Hội An</figcaption></figure>
-            <figure class="pol"><img src="images/story/hue.jpg" alt="Huế" loading="lazy"><figcaption>Huế</figcaption></figure>
-            <figure class="pol"><img src="images/story/hagiang.jpg" alt="Hà Giang" loading="lazy"><figcaption>Hà Giang</figcaption></figure>
-            <figure class="pol"><img src="images/story/thuonghai.jpg" alt="Thượng Hải" loading="lazy"><figcaption>Thượng Hải</figcaption></figure>
-            <figure class="pol"><img src="images/story/thuonghai2.jpg" alt="Thượng Hải" loading="lazy"><figcaption>Thượng Hải</figcaption></figure>
-            <figure class="pol"><img src="images/story/thuonghai3.jpg" alt="Thượng Hải" loading="lazy"><figcaption>Thượng Hải</figcaption></figure>
+            <figure class="pol on"><img src="images/story/sapa.jpg" alt="Tiến Mừng và Mai Anh" loading="lazy"></figure>
+            <figure class="pol"><img src="images/story/hue.jpg" alt="Tiến Mừng và Mai Anh" loading="lazy"></figure>
+            <figure class="pol"><img src="images/story/thuonghai.jpg" alt="Tiến Mừng và Mai Anh" loading="lazy"></figure>
+            <figure class="pol"><img src="images/story/thuonghai2.jpg" alt="Tiến Mừng và Mai Anh" loading="lazy"></figure>
+            <figure class="pol"><img src="images/story/thuonghai3.jpg" alt="Tiến Mừng và Mai Anh" loading="lazy"></figure>
           </div>
           <div class="deck-dots"></div>
         </div>
         <div class="txt">
-          <div class="k">Khắp muôn nơi</div>
-          <h3>Nắm tay đi khắp thế gian</h3>
-          <p>Rồi Đà Nẵng, Hội An, Hạ Long, Huế, Hà Giang, Hàng Châu, Ô Trấn, Thượng Hải,... Thật tuyệt vời khi chúng ta được cùng nắm tay nhau đi khắp thế gian, khi có một người kề bên cùng nhau trải nghiệm những khoảnh khắc của cuộc sống.</p>
+          <div class="k">Hết ham ăn tới ham chơi</div>
+          <h3>Cạ cứng trọn đời</h3>
+          <p>Thật tuyệt vời khi có một người kề bên cùng nhau trải nghiệm những khoảnh khắc của cuộc sống.</p>
         </div>
       </div>
       <div class="ch rv">
-        <div class="media"><span class="dot hrt">♥</span><img class="art" src="images/story/ch7.svg" alt="Nhẫn cưới ngày 17/01/2027" loading="lazy"></div>
+        <div class="media"><span class="dot hrt">♥</span><img class="art" src="images/story/nhancuoi.webp" alt="Nhẫn cưới" loading="lazy"></div>
         <div class="txt">
           <div class="k">17 · 01 · 2027</div>
           <h3>Viết tiếp hành trình</h3>
-          <p>Và ... ngày hôm nay 17/01/2027, 2 đứa trẻ nay đã lớn khôn, cùng nắm tay nhau viết tiếp cuộc hành trình, để đem lại cho cuộc sống thêm một tiếng cười, một ánh mắt, một cái ôm, thật đẹp,...</p>
+          <p>Và ... ngày hôm nay 17/01/2027, 2 đứa trẻ nay đã lớn, cùng nắm tay nhau viết tiếp cuộc hành trình,...</p>
         </div>
       </div>
     </div>
@@ -470,7 +454,7 @@
 
 <script>
   // ===== Config =====
-  const WEDDING = new Date('2027-01-17T13:00:00+07:00');
+  const WEDDING = new Date('2027-01-17T14:30:00+07:00');
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcy2nCdb5rIgG1liCIcNg9f0wPF3O4G_WumiJ7v-2SQSjDXLnZgiMyxzxmeEL1q3n_/exec';
   const PHOTOS = Array.from({length: 15}, (_, i) => 'g' + String(i + 1).padStart(2, '0')).map(n => 'images/' + n + '.jpg');
 
