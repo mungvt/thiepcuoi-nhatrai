@@ -119,7 +119,8 @@
   .gal img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;cursor:zoom-in;transition:transform .3s}
   .gal img:hover{transform:scale(1.03)}
   .gal img.wide{grid-column:span 2;aspect-ratio:3/2}
-  .gal img:last-child:not(.wide){grid-column:span 2}
+  .gal img.sq{aspect-ratio:1}
+  .gal img.big{grid-column:span 2;aspect-ratio:9/10}
 
   /* THANKS */
   .thanks h2{font-size:40px;font-weight:400;color:var(--red)}
@@ -197,11 +198,11 @@
   body.locked{overflow:hidden}
   .cover{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#e4e2dc;transition:opacity .7s ease 1s,visibility 0s linear 1.7s}
   .cover .env{position:relative;width:100%;max-width:420px;height:100%;display:flex;flex-direction:column;background:#f8f8f7;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.15);cursor:pointer}
-  /* images/cover.webp 842x1134 (top 8px is a grey bar: cropped by the oversized bg + bottom anchor) */
-  .cover .art{flex:none;display:block;width:100%;height:min(133.5vw,560px,70vh);padding:0;border:0;background:#f8f8f7 url(images/cover.webp) center bottom/calc(100% + 6px) auto no-repeat;cursor:pointer;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent);transition:transform 1.1s cubic-bezier(.6,.05,.3,1);-webkit-tap-highlight-color:transparent}
+  /* images/cover-do.jpg 842x1134 (top 8px is a grey bar: cropped by the oversized bg + bottom anchor) */
+  .cover .art{flex:none;display:block;width:100%;height:min(133.5vw,560px,70vh);padding:0;border:0;background:#f8f8f7 url(images/cover-do.jpg) center bottom/calc(100% + 6px) auto no-repeat;cursor:pointer;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent);transition:transform 1.1s cubic-bezier(.6,.05,.3,1);-webkit-tap-highlight-color:transparent}
   .cover .rest{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:0 18px 4%;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .5s}
   .cover .hint{font:600 13px "Barlow Semi Condensed",sans-serif;letter-spacing:3px;color:#8a5a2b;animation:blink 1.6s ease-in-out infinite}
-  .cover .to small{display:block;margin-top:10px;font:700 14px Tinos,serif;letter-spacing:3px;color:#1f4a3d}
+  .cover .to small{display:block;margin-top:10px;font:700 14px Tinos,serif;letter-spacing:3px;color:#6b1220}
   .cover .to .guest{font-size:40px;line-height:1.2;color:#8a5a2b;margin-top:4px;word-break:break-word}
   .cover .to .date{font:600 14px "Barlow Semi Condensed",sans-serif;letter-spacing:2px;margin-top:6px;color:#555}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
@@ -456,7 +457,19 @@
   // ===== Config =====
   const WEDDING = new Date('2027-01-17T14:30:00+07:00');
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcy2nCdb5rIgG1liCIcNg9f0wPF3O4G_WumiJ7v-2SQSjDXLnZgiMyxzxmeEL1q3n_/exec';
-  const PHOTOS = Array.from({length: 15}, (_, i) => 'g' + String(i + 1).padStart(2, '0')).map(n => 'images/' + n + '.jpg');
+  // Album, grouped by setting: [photo, shape, focus]. No shape = portrait half cell; keep half cells in pairs
+  const PHOTOS = [
+    // Lâu đài & khu vườn, vest đen
+    ['g22','wide'], ['g05','','100% 50%'], ['g04','','67% 50%'], ['g19','wide'], ['g18','wide'], ['g23','sq','30% 50%'], ['g24','sq','30% 50%'], ['g21','wide','50% 40%'],
+    // Khu vườn, vest xám
+    ['g25','sq','55% 50%'], ['g26','sq','55% 50%'], ['g09','wide'], ['g16','wide'], ['g03'], ['g32'], ['g08','wide'],
+    // Phố cổ
+    ['g10'], ['g11'], ['g28','big'], ['g06'], ['g07'], ['g27'], ['g29'],
+    // Cổ phục
+    ['g13'], ['g14'],
+    // Hồ Gươm
+    ['g30','wide'], ['g17'], ['g31'], ['g12','wide'], ['g15','wide']
+  ];
 
   // Countdown
   const pad = n => String(n).padStart(2, '0');
@@ -528,10 +541,10 @@
 
   // Album
   const gal = document.getElementById('gal');
-  PHOTOS.forEach((src, i) => {
+  PHOTOS.forEach(([n, shape, focus], i) => {
+    const src = 'images/' + n + '.jpg';
     const im = new Image(); im.src = src; im.loading = 'lazy'; im.alt = 'Ảnh cưới ' + (i+1);
-    im.className = 'rv';
-    im.onload = () => { if (im.naturalWidth > im.naturalHeight) im.classList.add('wide'); };
+    im.className = ('rv ' + (shape || '')).trim(); if (focus) im.style.objectPosition = focus;
     im.onclick = () => { lbImg.src = src; open('mLb'); };
     gal.appendChild(im);
   });
